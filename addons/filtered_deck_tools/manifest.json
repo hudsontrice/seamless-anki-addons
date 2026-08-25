@@ -1,11 +1,11 @@
 {
   "package": "filtered_deck_tools",
-  "name": "Filtered Deck Rebuild — Seamless Anki",
+  "name": "Filtered Deck Rebuild — Simply Anki",
   "human_version": "1.0.0",
   "mod": 1787680713,
   "min_point_version": 260500,
   "max_point_version": 260500,
-  "homepage": "https://github.com/hudsontrice/seamless-anki-addons",
+  "homepage": "https://github.com/hudsontrice/simply-anki-addons",
   "conflicts": [],
   "author": "Hudson Trice"
 }

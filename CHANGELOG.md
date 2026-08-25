@@ -1,10 +1,10 @@
 # Changelog
 
-All notable changes to the Seamless Anki add-ons are documented here.
+All notable changes to the Simply Anki add-ons are documented here.
 
 ## 1.0.0 — 2026-08-25
 
-### Deck Totals — Seamless Anki
+### Deck Totals — Simply Anki
 
 - Add Browse-aligned totals for regular, parent, and filtered decks.
 - Keep home-deck cards counted while filtered decks temporarily hold them.
@@ -12,7 +12,7 @@ All notable changes to the Seamless Anki add-ons are documented here.
 - Add optional click-to-Browse, localized Total label, RTL layout, keyboard
   focus styles, and accessible labels.
 
-### Filtered Deck Rebuild — Seamless Anki
+### Filtered Deck Rebuild — Simply Anki
 
 - Add a native-looking Rebuild action beside filtered-deck Settings.
 - Add Rebuild to filtered-deck Settings menus.
@@ -22,6 +22,6 @@ All notable changes to the Seamless Anki add-ons are documented here.
 
 ### Distribution
 
-- Adopt the Seamless Anki naming family and GNU AGPL-3.0-or-later.
+- Adopt the Simply Anki naming family and GNU AGPL-3.0-or-later.
 - Add validated flat `.ankiaddon` packaging and exclude Anki-managed files.
 - Add release documentation, privacy notes, and automated tests.

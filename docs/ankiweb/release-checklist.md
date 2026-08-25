@@ -9,7 +9,7 @@
 - Install each archive through **Tools → Add-ons → Install from file…**.
 - Restart Anki and inspect the console for errors or deprecation warnings.
 - Use support URL:
-  `https://github.com/hudsontrice/seamless-anki-addons/issues`
+  `https://github.com/hudsontrice/simply-anki-addons/issues`
 - Configure the AnkiWeb branch minimum as **26.05** and leave the branch open
   for newer releases; the listing must say **tested on 26.05 for macOS**.
 - Use the corresponding Markdown file in this directory as listing copy.

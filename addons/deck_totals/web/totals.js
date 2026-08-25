@@ -1,10 +1,10 @@
 /* global pycmd */
 (function () {
   function readState() {
-    if (window.SEAMLESS_DECK_TOTALS) {
-      return window.SEAMLESS_DECK_TOTALS;
+    if (window.SIMPLY_DECK_TOTALS) {
+      return window.SIMPLY_DECK_TOTALS;
     }
-    const el = document.getElementById("seamless-deck-totals-data");
+    const el = document.getElementById("simply-deck-totals-data");
     if (!el) {
       return null;
     }
@@ -42,13 +42,13 @@
     let idx = totalHeaderIndex(row, state.labels.total);
     if (idx >= 0) {
       row.children[idx].classList.add("deck-totals-header");
-      row.children[idx].dataset.seamlessDeckTotals = "true";
+      row.children[idx].dataset.simplyDeckTotals = "true";
       row.children[idx].title = state.labels.description;
       return idx;
     }
     const th = document.createElement("th");
     th.className = "count deck-totals-header";
-    th.dataset.seamlessDeckTotals = "true";
+    th.dataset.simplyDeckTotals = "true";
     th.textContent = state.labels.total;
     th.title = state.labels.description;
     const countHeaders = row.querySelectorAll("th.count");
@@ -107,7 +107,7 @@
     link.addEventListener("click", function (ev) {
       ev.preventDefault();
       ev.stopPropagation();
-      pycmd("seamlessDeckTotalsBrowse:" + did);
+      pycmd("simplyDeckTotalsBrowse:" + did);
     });
     td.replaceChildren(link);
   }
@@ -138,7 +138,7 @@
     });
   }
 
-  window.seamlessDeckTotalsInject = inject;
+  window.simplyDeckTotalsInject = inject;
 
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", inject);

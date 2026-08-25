@@ -8,10 +8,10 @@
     "</svg>";
 
   function readState() {
-    if (window.SEAMLESS_FILTERED_DECK_REBUILD) {
-      return window.SEAMLESS_FILTERED_DECK_REBUILD;
+    if (window.SIMPLY_FILTERED_DECK_REBUILD) {
+      return window.SIMPLY_FILTERED_DECK_REBUILD;
     }
-    const el = document.getElementById("seamless-filtered-deck-data");
+    const el = document.getElementById("simply-filtered-deck-data");
     if (!el) {
       return null;
     }
@@ -40,7 +40,7 @@
     }
     const ids = new Set((state.ids || []).map(String));
     document.documentElement.classList.toggle(
-      "seamless-filtered-rebuild-active",
+      "simply-filtered-rebuild-active",
       ids.size > 0,
     );
     if (!ids.size) {
@@ -68,14 +68,14 @@
       a.addEventListener("click", function (ev) {
         ev.preventDefault();
         ev.stopPropagation();
-        pycmd("seamlessFilteredDeckRebuild:" + did);
+        pycmd("simplyFilteredDeckRebuild:" + did);
       });
       a.innerHTML = REBUILD_SVG;
       ensureSlot(opts).appendChild(a);
     });
   }
 
-  window.seamlessFilteredDeckRebuildInject = inject;
+  window.simplyFilteredDeckRebuildInject = inject;
 
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", inject);

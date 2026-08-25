@@ -13,7 +13,7 @@ from aqt.utils import showWarning, tr
 
 from .logic import DeckSpec, TotalsResult, compute_totals
 
-CMD_BROWSE = "seamlessDeckTotalsBrowse:"
+CMD_BROWSE = "simplyDeckTotalsBrowse:"
 LOGGER = logging.getLogger(__name__)
 
 _browse_queries: dict[int, str] = {}
@@ -88,9 +88,9 @@ def _push_state(deck_browser: DeckBrowser, status: str, error: str | None = None
         _state(status, error), ensure_ascii=False, separators=(",", ":")
     )
     deck_browser.web.eval(
-        f"window.SEAMLESS_DECK_TOTALS = {payload};"
-        "if (window.seamlessDeckTotalsInject) {"
-        "window.seamlessDeckTotalsInject();"
+        f"window.SIMPLY_DECK_TOTALS = {payload};"
+        "if (window.simplyDeckTotalsInject) {"
+        "window.simplyDeckTotalsInject();"
         "}"
     )
 
@@ -101,7 +101,7 @@ def _on_deck_browser_will_render_content(
     if not _config().get("show_total_column", True):
         return
     content.tree += (
-        '\n<script type="application/json" id="seamless-deck-totals-data">'
+        '\n<script type="application/json" id="simply-deck-totals-data">'
         f"{_json_for_html(_state('loading'))}"
         "</script>\n"
     )

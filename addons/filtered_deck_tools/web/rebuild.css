@@ -1,9 +1,9 @@
 /* Reserve space only when at least one filtered deck has a Rebuild action. */
-.seamless-filtered-rebuild-active .optscol {
+.simply-filtered-rebuild-active .optscol {
   width: 4.8em;
 }
 
-.seamless-filtered-rebuild-active td.opts {
+.simply-filtered-rebuild-active td.opts {
   white-space: nowrap;
 }
 

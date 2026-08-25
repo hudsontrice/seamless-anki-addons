@@ -8,9 +8,9 @@ body:
     attributes:
       label: Add-on
       options:
-        - Deck Totals — Seamless Anki
-        - Filtered Deck Rebuild — Seamless Anki
-        - Future Seamless Anki add-on
+        - Deck Totals — Simply Anki
+        - Filtered Deck Rebuild — Simply Anki
+        - Future Simply Anki add-on
     validations:
       required: true
   - type: textarea

@@ -13,7 +13,7 @@ from aqt.operations.scheduling import rebuild_filtered_deck
 from aqt.qt import QAction, QMenu
 from aqt.utils import qconnect, showWarning, tooltip, tr
 
-CMD_REBUILD = "seamlessFilteredDeckRebuild:"
+CMD_REBUILD = "simplyFilteredDeckRebuild:"
 LOGGER = logging.getLogger(__name__)
 _last_ids: list[int] = []
 
@@ -105,7 +105,7 @@ def _on_deck_browser_will_render_content(
         )
         _last_ids = []
     content.tree += (
-        '\n<script type="application/json" id="seamless-filtered-deck-data">'
+        '\n<script type="application/json" id="simply-filtered-deck-data">'
         f"{_json_for_html(_payload())}"
         "</script>\n"
     )
@@ -116,9 +116,9 @@ def _on_deck_browser_did_render(deck_browser: DeckBrowser) -> None:
         return
     payload = json.dumps(_payload(), ensure_ascii=False, separators=(",", ":"))
     deck_browser.web.eval(
-        f"window.SEAMLESS_FILTERED_DECK_REBUILD = {payload};"
-        "if (window.seamlessFilteredDeckRebuildInject) {"
-        "window.seamlessFilteredDeckRebuildInject();"
+        f"window.SIMPLY_FILTERED_DECK_REBUILD = {payload};"
+        "if (window.simplyFilteredDeckRebuildInject) {"
+        "window.simplyFilteredDeckRebuildInject();"
         "}"
     )
 
