@@ -1,0 +1,11 @@
+{
+  "package": "deck_totals",
+  "name": "Deck Totals — Seamless Anki",
+  "human_version": "1.0.0",
+  "mod": 1787680713,
+  "min_point_version": 260500,
+  "max_point_version": 260500,
+  "homepage": "https://github.com/hudsontrice/seamless-anki-addons",
+  "conflicts": [],
+  "author": "Hudson Trice"
+}

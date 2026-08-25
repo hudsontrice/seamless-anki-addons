@@ -1,0 +1,23 @@
+/* Reserve space only when at least one filtered deck has a Rebuild action. */
+.seamless-filtered-rebuild-active .optscol {
+  width: 4.8em;
+}
+
+.seamless-filtered-rebuild-active td.opts {
+  white-space: nowrap;
+}
+
+/* Only spacing — size, padding-top, opacity, and invert come from Anki's .gears. */
+.opts-rebuild-slot {
+  margin-inline-start: 0.6em;
+}
+
+a.filtered-rebuild:focus-visible {
+  outline: 2px solid var(--border-strong);
+  outline-offset: 2px;
+  border-radius: 0.2em;
+}
+
+a.filtered-rebuild:focus-visible .gears {
+  visibility: visible;
+}

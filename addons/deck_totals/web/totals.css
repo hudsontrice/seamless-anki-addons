@@ -1,0 +1,23 @@
+th.deck-totals-header,
+td.deck-totals-cell {
+  text-align: end;
+  min-width: 4em;
+}
+
+td.deck-totals-cell a {
+  text-decoration: none;
+  border-radius: 0.2em;
+}
+
+td.deck-totals-cell a:hover {
+  text-decoration: underline;
+}
+
+td.deck-totals-cell a:focus-visible {
+  outline: 2px solid var(--border-strong);
+  outline-offset: 2px;
+}
+
+.deck-totals-status {
+  cursor: help;
+}

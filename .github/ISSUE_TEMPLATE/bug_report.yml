@@ -1,0 +1,52 @@
+name: Bug report
+description: Report incorrect behavior in a Seamless Anki add-on
+title: "[Bug]: "
+labels: ["bug", "needs-triage"]
+body:
+  - type: dropdown
+    id: addon
+    attributes:
+      label: Add-on
+      options:
+        - Deck Totals — Seamless Anki
+        - Filtered Deck Rebuild — Seamless Anki
+    validations:
+      required: true
+  - type: input
+    id: addon-version
+    attributes:
+      label: Add-on version
+      placeholder: "1.0.0"
+    validations:
+      required: true
+  - type: input
+    id: anki-version
+    attributes:
+      label: Anki version and operating system
+      placeholder: "Anki 26.05, macOS 26.5"
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Reproduction steps
+      description: Do not attach a private collection or card content.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behavior and console output
+    validations:
+      required: true
+  - type: textarea
+    id: other-addons
+    attributes:
+      label: Other deck-list add-ons
+      description: List add-ons that modify Anki's main deck list.

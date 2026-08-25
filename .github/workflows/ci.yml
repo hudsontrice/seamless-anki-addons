@@ -1,0 +1,37 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Python tests
+        run: python -m unittest discover -s tests -v
+      - name: Python syntax
+        run: |
+          python -m py_compile \
+            addons/deck_totals/__init__.py \
+            addons/deck_totals/logic.py \
+            addons/filtered_deck_tools/__init__.py \
+            scripts/validate_package.py
+      - name: JavaScript syntax
+        run: |
+          node --check addons/deck_totals/web/totals.js
+          node --check addons/filtered_deck_tools/web/rebuild.js
+      - name: Build release archives
+        run: |
+          ./scripts/package.sh deck_totals
+          ./scripts/package.sh filtered_deck_tools
