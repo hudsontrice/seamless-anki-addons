@@ -22,7 +22,10 @@
 : Mark the current deck’s Deck Progress Simulate target on the calendar and extend the window so that day is visible. Default off.
 
 `color_theme`
-: Heatmap palette: `blue` (default), `green`, `teal`, `orange`, `rose`, or `purple`.
+: Heatmap palette for completed reviews: `blue` (default), `green`, `teal`, `orange`, `rose`, or `purple`.
+
+`due_theme`
+: Heatmap palette for upcoming due days after today. Same options as `color_theme`; default `orange`.
 
 `range_mode`
 : `rolling` centers today in the window (default). `year` shows the calendar year.

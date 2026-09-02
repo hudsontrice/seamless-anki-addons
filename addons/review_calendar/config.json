@@ -8,6 +8,7 @@
   "show_simulate_target": false,
   "range_mode": "rolling",
   "color_theme": "blue",
+  "due_theme": "orange",
   "open_browser_on_click": true,
   "exclude_reschedules": true,
   "history_days": 365,

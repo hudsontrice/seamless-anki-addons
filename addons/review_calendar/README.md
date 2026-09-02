@@ -4,7 +4,7 @@ GitHub-style review calendar on the deck list and overview.
 
 - Uses Anki’s day cutoff (DST-safe, matches Stats → Calendar).
 - Current and longest streak, days learned, daily average.
-- Optional future-due days.
+- Optional future-due days, colored with a separate Due theme.
 - Tiny display menu for months, weekdays, and stats (off by default).
 - Rolling (today-centered) or calendar-year range; optional alternating month tint.
 - Optional Simulate target marker (extends the grid so far targets stay visible).

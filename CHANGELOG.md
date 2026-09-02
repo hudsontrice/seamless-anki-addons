@@ -42,6 +42,7 @@ All notable changes to the Simply Anki add-ons are documented here.
 - Add a GitHub-style review calendar to the deck list and overview.
 - Bucket days with Anki’s day cutoff so DST matches Stats → Calendar.
 - Show streak, days learned, daily average, and optional future due.
+- Color upcoming due days with a separate Due theme on the same intensity scale.
 
 ### Distribution
 

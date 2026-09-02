@@ -91,6 +91,20 @@ class ReviewCalendarLogicTests(unittest.TestCase):
         self.assertEqual(logic.intensity(40, 40), 4)
         self.assertEqual(logic.intensity(0, 40), 0)
 
+    def test_due_days_use_review_max_for_intensity(self) -> None:
+        cutoff = 1_700_086_400
+        report = logic.build_report(
+            {0: 10, 1: 40, -1: 8},
+            cutoff,
+            history_days=7,
+            range_mode="rolling",
+        )
+        self.assertEqual(report.max_count, 10)
+        due = next(day for day in report.days if day.offset == 1)
+        self.assertEqual(due.kind, "due")
+        self.assertEqual(due.count, 40)
+        self.assertEqual(logic.intensity(due.count, report.max_count), 4)
+
     def test_rolling_window_centers_today(self) -> None:
         start, stop = logic.window_offsets(
             "2026-08-25",

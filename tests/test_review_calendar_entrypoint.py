@@ -111,6 +111,8 @@ class ReviewCalendarEntrypointTests(unittest.TestCase):
         self.assertIn("range_mode", script)
         self.assertIn("alternate_months", script)
         self.assertIn("color_theme", script)
+        self.assertIn("due_theme", script)
+        self.assertIn("data-due-theme", script)
         self.assertIn("simplyReviewCalendarRender", script)
 
     def test_import_registers_hooks(self) -> None:

@@ -22,7 +22,7 @@ CMD_BROWSE = "simplyReviewCalendarBrowse:"
 CMD_WEEK = "simplyReviewCalendarWeek:"
 CMD_LOAD = "simplyReviewCalendarLoad:"
 CMD_CONFIG = "simplyReviewCalendarConfig:"
-ASSET_VERSION = "22"
+ASSET_VERSION = "23"
 BOOL_KEYS = {
     "show_stats",
     "show_months",
@@ -60,6 +60,12 @@ def _color_theme(config: dict[str, Any] | None = None) -> str:
     config = config or _config()
     theme = str(config.get("color_theme", "blue")).strip().lower()
     return theme if theme in COLOR_THEMES else "blue"
+
+
+def _due_theme(config: dict[str, Any] | None = None) -> str:
+    config = config or _config()
+    theme = str(config.get("due_theme", "orange")).strip().lower()
+    return theme if theme in COLOR_THEMES else "orange"
 
 
 def _deck_progress_config() -> dict[str, Any]:
@@ -139,6 +145,7 @@ def _display_options(config: dict[str, Any] | None = None) -> dict[str, Any]:
         "show_simulate_target": bool(config.get("show_simulate_target", False)),
         "range_mode": _range_mode(config),
         "color_theme": _color_theme(config),
+        "due_theme": _due_theme(config),
         "open_browser_on_click": bool(config.get("open_browser_on_click", True)),
         "week_start": int(config.get("week_start", 1)),
     }
@@ -336,11 +343,11 @@ def _save_config_value(key: str, value: str) -> bool:
         config["range_mode"] = mode
         mw.addonManager.writeConfig(__name__, config)
         return True
-    if key == "color_theme":
+    if key in {"color_theme", "due_theme"}:
         theme = value.strip().lower()
         if theme not in COLOR_THEMES:
             return False
-        config["color_theme"] = theme
+        config[key] = theme
         mw.addonManager.writeConfig(__name__, config)
         return False
     return False

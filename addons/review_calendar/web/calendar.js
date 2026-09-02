@@ -21,7 +21,7 @@
     { id: "purple", colors: ["#e9d5ff", "#c084fc", "#a855f7", "#7e22ce"] },
   ];
   let settingsMenuOpen = false;
-  let themeMenuOpen = false;
+  let openThemeMenu = "";
 
   function readState() {
     if (window.SIMPLY_REVIEW_CALENDAR) {
@@ -222,13 +222,16 @@
     );
   }
 
-  function renderThemePicker(state) {
-    const current = themeById(state.color_theme || "blue");
+  function renderThemePicker(state, key, label, fallback) {
+    const current = themeById(state[key] || fallback);
+    const isOpen = openThemeMenu === key;
     const options = THEMES.map(function (theme) {
       return (
         '<button type="button" class="simply-rc-theme-option' +
         (theme.id === current.id ? " is-active" : "") +
-        '" role="option" data-config="color_theme" data-value="' +
+        '" role="option" data-config="' +
+        key +
+        '" data-value="' +
         theme.id +
         '" aria-selected="' +
         (theme.id === current.id ? "true" : "false") +
@@ -239,16 +242,23 @@
     }).join("");
     return (
       '<div class="simply-rc-theme-picker' +
-      (themeMenuOpen ? " is-open" : "") +
+      (isOpen ? " is-open" : "") +
+      '" data-theme-key="' +
+      key +
       '">' +
       '<button type="button" class="simply-rc-theme-toggle" aria-haspopup="listbox" aria-expanded="' +
-      (themeMenuOpen ? "true" : "false") +
-      '" title="Color theme">' +
+      (isOpen ? "true" : "false") +
+      '" title="' +
+      escapeHtml(label) +
+      '">' +
+      '<span class="simply-rc-theme-label">' +
+      escapeHtml(label) +
+      "</span>" +
       renderSwatches(current.colors) +
       '<span class="simply-rc-theme-caret">▾</span>' +
       "</button>" +
       '<div class="simply-rc-theme-menu" role="listbox"' +
-      (themeMenuOpen ? "" : " hidden") +
+      (isOpen ? "" : " hidden") +
       ">" +
       options +
       "</div></div>"
@@ -293,7 +303,8 @@
       '<label><input type="checkbox" data-config="show_simulate_target"' +
       (state.show_simulate_target ? " checked" : "") +
       "> Simulate target</label>" +
-      renderThemePicker(state) +
+      renderThemePicker(state, "color_theme", "Reviews", "blue") +
+      renderThemePicker(state, "due_theme", "Due", "orange") +
       "</div></div>"
     );
   }
@@ -302,14 +313,30 @@
     const settings = root.querySelector(".simply-rc-settings");
     const toggle = root.querySelector(".simply-rc-settings-toggle");
     const menu = root.querySelector(".simply-rc-settings-menu");
-    const themePicker = root.querySelector(".simply-rc-theme-picker");
-    const themeToggle = root.querySelector(".simply-rc-theme-toggle");
-    const themeMenu = root.querySelector(".simply-rc-theme-menu");
+
+    function syncThemeMenus() {
+      root.querySelectorAll(".simply-rc-theme-picker").forEach(function (picker) {
+        const isOpen = openThemeMenu === picker.dataset.themeKey;
+        const pickerMenu = picker.querySelector(".simply-rc-theme-menu");
+        const pickerToggle = picker.querySelector(".simply-rc-theme-toggle");
+        picker.classList.toggle("is-open", isOpen);
+        if (pickerMenu) {
+          if (isOpen) {
+            pickerMenu.removeAttribute("hidden");
+          } else {
+            pickerMenu.setAttribute("hidden", "");
+          }
+        }
+        if (pickerToggle) {
+          pickerToggle.setAttribute("aria-expanded", isOpen ? "true" : "false");
+        }
+      });
+    }
 
     function setMenuOpen(open) {
       settingsMenuOpen = open;
       if (!open) {
-        themeMenuOpen = false;
+        openThemeMenu = "";
       }
       if (open) {
         settings.classList.add("is-open");
@@ -317,32 +344,14 @@
       } else {
         settings.classList.remove("is-open");
         menu.setAttribute("hidden", "");
-        if (themePicker) {
-          themePicker.classList.remove("is-open");
-        }
-        if (themeMenu) {
-          themeMenu.setAttribute("hidden", "");
-        }
-        if (themeToggle) {
-          themeToggle.setAttribute("aria-expanded", "false");
-        }
+        syncThemeMenus();
       }
       toggle.setAttribute("aria-expanded", open ? "true" : "false");
     }
 
-    function setThemeMenuOpen(open) {
-      themeMenuOpen = open;
-      if (!themePicker || !themeMenu || !themeToggle) {
-        return;
-      }
-      if (open) {
-        themePicker.classList.add("is-open");
-        themeMenu.removeAttribute("hidden");
-      } else {
-        themePicker.classList.remove("is-open");
-        themeMenu.setAttribute("hidden", "");
-      }
-      themeToggle.setAttribute("aria-expanded", open ? "true" : "false");
+    function setThemeMenuOpen(key, open) {
+      openThemeMenu = open ? key : "";
+      syncThemeMenus();
     }
 
     toggle.addEventListener("click", function (event) {
@@ -357,12 +366,17 @@
       }
     });
 
-    if (themeToggle) {
+    root.querySelectorAll(".simply-rc-theme-toggle").forEach(function (themeToggle) {
       themeToggle.addEventListener("click", function (event) {
         event.stopPropagation();
-        setThemeMenuOpen(themeMenu.hasAttribute("hidden"));
+        const picker = themeToggle.closest(".simply-rc-theme-picker");
+        const key = picker && picker.dataset.themeKey;
+        if (!key) {
+          return;
+        }
+        setThemeMenuOpen(key, openThemeMenu !== key);
       });
-    }
+    });
 
     root.querySelectorAll(".simply-rc-settings-menu input").forEach(function (input) {
       input.addEventListener("change", function () {
@@ -388,12 +402,16 @@
     root.querySelectorAll(".simply-rc-theme-option").forEach(function (button) {
       button.addEventListener("click", function (event) {
         event.stopPropagation();
+        const key = button.dataset.config;
         const value = button.dataset.value;
-        state.color_theme = value;
+        if (!key || !value) {
+          return;
+        }
+        state[key] = value;
         settingsMenuOpen = true;
-        themeMenuOpen = false;
+        openThemeMenu = "";
         window.SIMPLY_REVIEW_CALENDAR = state;
-        pycmd("simplyReviewCalendarConfig:color_theme=" + value);
+        pycmd("simplyReviewCalendarConfig:" + key + "=" + value);
         renderReady(root, state);
       });
     });
@@ -413,28 +431,27 @@
           return;
         }
         settingsMenuOpen = false;
-        themeMenuOpen = false;
+        openThemeMenu = "";
         liveSettings.classList.remove("is-open");
         const liveMenu = liveSettings.querySelector(".simply-rc-settings-menu");
         const liveToggle = liveSettings.querySelector(".simply-rc-settings-toggle");
-        const liveTheme = liveSettings.querySelector(".simply-rc-theme-picker");
-        const liveThemeMenu = liveSettings.querySelector(".simply-rc-theme-menu");
-        const liveThemeToggle = liveSettings.querySelector(".simply-rc-theme-toggle");
         if (liveMenu) {
           liveMenu.setAttribute("hidden", "");
         }
         if (liveToggle) {
           liveToggle.setAttribute("aria-expanded", "false");
         }
-        if (liveTheme) {
-          liveTheme.classList.remove("is-open");
-        }
-        if (liveThemeMenu) {
-          liveThemeMenu.setAttribute("hidden", "");
-        }
-        if (liveThemeToggle) {
-          liveThemeToggle.setAttribute("aria-expanded", "false");
-        }
+        liveSettings.querySelectorAll(".simply-rc-theme-picker").forEach(function (picker) {
+          picker.classList.remove("is-open");
+          const pickerMenu = picker.querySelector(".simply-rc-theme-menu");
+          const pickerToggle = picker.querySelector(".simply-rc-theme-toggle");
+          if (pickerMenu) {
+            pickerMenu.setAttribute("hidden", "");
+          }
+          if (pickerToggle) {
+            pickerToggle.setAttribute("aria-expanded", "false");
+          }
+        });
       });
     }
   }
@@ -446,6 +463,7 @@
     const showStats = !!state.show_stats;
     const alternateMonths = !!state.alternate_months;
     const theme = themeById(state.color_theme || "blue");
+    const dueTheme = themeById(state.due_theme || "orange");
     const weeks = buildWeeks(state.days || [], weekStart);
     const labels = monthLabels(weeks);
     const yearStarts = weekStartsNewYear(weeks);
@@ -562,6 +580,8 @@
       (alternateMonths ? " alt-months" : "") +
       '" data-theme="' +
       escapeHtml(theme.id) +
+      '" data-due-theme="' +
+      escapeHtml(dueTheme.id) +
       '">' +
       renderSettings(state) +
       '<p class="simply-rc-detail" aria-live="polite"></p>' +

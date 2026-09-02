@@ -4,7 +4,7 @@ Adds a GitHub-style review calendar to the deck list and overview.
 
 - Matches Anki’s Stats calendar day boundaries (DST-safe).
 - Shows streak, days learned, and daily average.
-- Optional upcoming due days.
+- Upcoming due days use a separate Due theme on the same intensity scale.
 - Click a day to Browse that day’s reviews.
 
 Anki Desktop 26.05+. Tested on macOS.

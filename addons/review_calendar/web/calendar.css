@@ -10,6 +10,10 @@
   --rc-heat-2: #60a5fa;
   --rc-heat-3: #3b82f6;
   --rc-heat-4: #1d4ed8;
+  --rc-due-1: #fed7aa;
+  --rc-due-2: #fb923c;
+  --rc-due-3: #f97316;
+  --rc-due-4: #c2410c;
   box-sizing: border-box;
   width: fit-content;
   max-width: calc(100vw - 2em);
@@ -78,6 +82,42 @@
   --rc-heat-2: #c084fc;
   --rc-heat-3: #a855f7;
   --rc-heat-4: #7e22ce;
+}
+.simply-rc-panel[data-due-theme="blue"] {
+  --rc-due-1: #bfdbfe;
+  --rc-due-2: #60a5fa;
+  --rc-due-3: #3b82f6;
+  --rc-due-4: #1d4ed8;
+}
+.simply-rc-panel[data-due-theme="green"] {
+  --rc-due-1: #bbf7d0;
+  --rc-due-2: #4ade80;
+  --rc-due-3: #22c55e;
+  --rc-due-4: #15803d;
+}
+.simply-rc-panel[data-due-theme="teal"] {
+  --rc-due-1: #99f6e4;
+  --rc-due-2: #2dd4bf;
+  --rc-due-3: #14b8a6;
+  --rc-due-4: #0f766e;
+}
+.simply-rc-panel[data-due-theme="orange"] {
+  --rc-due-1: #fed7aa;
+  --rc-due-2: #fb923c;
+  --rc-due-3: #f97316;
+  --rc-due-4: #c2410c;
+}
+.simply-rc-panel[data-due-theme="rose"] {
+  --rc-due-1: #fecdd3;
+  --rc-due-2: #fb7185;
+  --rc-due-3: #f43f5e;
+  --rc-due-4: #be123c;
+}
+.simply-rc-panel[data-due-theme="purple"] {
+  --rc-due-1: #e9d5ff;
+  --rc-due-2: #c084fc;
+  --rc-due-3: #a855f7;
+  --rc-due-4: #7e22ce;
 }
 
 .simply-rc-detail {
@@ -169,7 +209,7 @@
   right: 0;
   z-index: 5;
   display: flex;
-  min-width: 9.5em;
+  min-width: 11em;
   flex-direction: column;
   gap: 0.2em;
   margin-top: 2px;
@@ -212,7 +252,11 @@
 
 .simply-rc-theme-picker {
   position: relative;
-  margin-top: 0.25em;
+  margin-top: 0.15em;
+}
+
+.simply-rc-theme-picker + .simply-rc-theme-picker {
+  margin-top: 0.4em;
 }
 
 .simply-rc-theme-toggle {
@@ -228,6 +272,15 @@
   background: transparent;
   color: var(--fg, inherit);
   cursor: pointer;
+}
+
+.simply-rc-theme-label {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-align: start;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .simply-rc-theme-toggle:hover {
@@ -482,12 +535,24 @@
   background-color: var(--rc-heat-4) !important;
 }
 
-.simply-rc-day.is-future.level-1,
-.simply-rc-day.is-future.level-2,
-.simply-rc-day.is-future.level-3,
+.simply-rc-day.is-future.level-1 {
+  background: var(--rc-due-1) !important;
+  background-color: var(--rc-due-1) !important;
+}
+
+.simply-rc-day.is-future.level-2 {
+  background: var(--rc-due-2) !important;
+  background-color: var(--rc-due-2) !important;
+}
+
+.simply-rc-day.is-future.level-3 {
+  background: var(--rc-due-3) !important;
+  background-color: var(--rc-due-3) !important;
+}
+
 .simply-rc-day.is-future.level-4 {
-  background: color-mix(in srgb, var(--fg-subtle, #858585) 40%, var(--canvas-elevated, #fff)) !important;
-  background-color: color-mix(in srgb, var(--fg-subtle, #858585) 40%, var(--canvas-elevated, #fff)) !important;
+  background: var(--rc-due-4) !important;
+  background-color: var(--rc-due-4) !important;
 }
 
 .simply-rc-day.is-today {
