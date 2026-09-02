@@ -33,6 +33,9 @@ mkdir -p "$DIST"
 case "$ADDON" in
   deck_totals) ARTIFACT="deck-totals-simply-anki" ;;
   filtered_deck_tools) ARTIFACT="filtered-deck-rebuild-simply-anki" ;;
+  deck_progress) ARTIFACT="deck-progress-simply-anki" ;;
+  review_calendar) ARTIFACT="review-calendar-simply-anki" ;;
+  flag_labels) ARTIFACT="flag-labels-simply-anki" ;;
   *) ARTIFACT="${ADDON//_/-}" ;;
 esac
 OUT="$DIST/${ARTIFACT}.ankiaddon"

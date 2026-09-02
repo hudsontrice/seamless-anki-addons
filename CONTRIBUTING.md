@@ -28,8 +28,14 @@ Before submitting a change:
 python3 -m unittest discover -s tests -v
 node --check addons/deck_totals/web/totals.js
 node --check addons/filtered_deck_tools/web/rebuild.js
+node --check addons/deck_progress/web/simulate.js
+node --check addons/review_calendar/web/calendar.js
+node --check addons/flag_labels/web/labels.js
 ./scripts/package.sh deck_totals
 ./scripts/package.sh filtered_deck_tools
+./scripts/package.sh deck_progress
+./scripts/package.sh review_calendar
+./scripts/package.sh flag_labels
 ```
 
 Contributions are licensed under GNU AGPL-3.0-or-later.

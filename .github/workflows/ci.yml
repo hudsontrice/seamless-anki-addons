@@ -26,12 +26,28 @@ jobs:
             addons/deck_totals/__init__.py \
             addons/deck_totals/logic.py \
             addons/filtered_deck_tools/__init__.py \
+            addons/deck_progress/__init__.py \
+            addons/deck_progress/dialog.py \
+            addons/deck_progress/forecast.py \
+            addons/deck_progress/logic.py \
+            addons/review_calendar/__init__.py \
+            addons/review_calendar/activity.py \
+            addons/review_calendar/logic.py \
+            addons/flag_labels/__init__.py \
+            addons/flag_labels/dialog.py \
+            addons/flag_labels/logic.py \
             scripts/validate_package.py
       - name: JavaScript syntax
         run: |
           node --check addons/deck_totals/web/totals.js
           node --check addons/filtered_deck_tools/web/rebuild.js
+          node --check addons/deck_progress/web/simulate.js
+          node --check addons/review_calendar/web/calendar.js
+          node --check addons/flag_labels/web/labels.js
       - name: Build release archives
         run: |
           ./scripts/package.sh deck_totals
           ./scripts/package.sh filtered_deck_tools
+          ./scripts/package.sh deck_progress
+          ./scripts/package.sh review_calendar
+          ./scripts/package.sh flag_labels

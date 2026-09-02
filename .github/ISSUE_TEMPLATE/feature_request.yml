@@ -10,6 +10,9 @@ body:
       options:
         - Deck Totals — Simply Anki
         - Filtered Deck Rebuild — Simply Anki
+        - Deck Progress — Simply Anki
+        - Review Calendar — Simply Anki
+        - Flag Labels — Simply Anki
         - Future Simply Anki add-on
     validations:
       required: true

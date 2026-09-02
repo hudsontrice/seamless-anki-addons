@@ -1,0 +1,16 @@
+{
+  "show_on_deck_browser": true,
+  "show_on_overview": true,
+  "show_stats": false,
+  "show_months": false,
+  "show_weekdays": false,
+  "alternate_months": false,
+  "show_simulate_target": false,
+  "range_mode": "rolling",
+  "color_theme": "blue",
+  "open_browser_on_click": true,
+  "exclude_reschedules": true,
+  "history_days": 365,
+  "forecast_days": 30,
+  "week_start": 1
+}

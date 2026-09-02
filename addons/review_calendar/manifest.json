@@ -1,0 +1,10 @@
+{
+  "package": "review_calendar",
+  "name": "Review Calendar — Simply Anki",
+  "human_version": "1.0.0",
+  "mod": 1787690163,
+  "min_point_version": 260500,
+  "homepage": "https://github.com/hudsontrice/simply-anki-addons",
+  "conflicts": [],
+  "author": "Hudson Trice"
+}

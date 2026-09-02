@@ -1,0 +1,28 @@
+#simply-flag-label {
+  position: fixed;
+  top: 0;
+  inset-inline-end: 46px;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  box-sizing: border-box;
+  height: 30px;
+  max-width: 14em;
+  padding: 0 0.5em;
+  border-radius: 0.3em;
+  background: color-mix(in srgb, var(--canvas, Canvas) 86%, transparent);
+  color: var(--fg, CanvasText);
+  font-family: var(--font-family, system-ui, sans-serif);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  pointer-events: none;
+}
+
+#simply-flag-label[hidden] {
+  display: none !important;
+}
