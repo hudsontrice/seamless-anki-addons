@@ -30,11 +30,40 @@ Anki Desktop 26.05+. Tested on macOS.
 
 Requires [Anki Desktop](https://apps.ankiweb.net/) 26.05 or newer. Quit Anki before copying folders; restart after any install.
 
-### From a GitHub Release
+### Copy folders from this repository
 
-1. Open [Releases](https://github.com/hudsontrice/simply-anki-addons/releases) and download the `.ankiaddon` file for the add-on you want.
-2. In Anki: **Tools → Add-ons → Install from file…**
-3. Choose the downloaded file and restart Anki.
+1. Download the source (**Code → Download ZIP**) or clone the repo.
+2. Quit Anki.
+3. Copy each add-on folder you want from `addons/` into Anki’s `addons21` directory:
+
+   - Windows: `%APPDATA%\Anki2\addons21`
+   - macOS: `~/Library/Application Support/Anki2/addons21`
+   - Linux: `~/.local/share/Anki2/addons21`
+
+   Example: copy `addons/review_calendar` to `%APPDATA%\Anki2\addons21\review_calendar`.
+4. Start Anki.
+
+Do not copy `__pycache__`, `.pyc`, or `meta.json`. If the same add-on is already installed from AnkiWeb, it may live in a numeric folder — replace that copy instead of adding a second one.
+
+| Add-on | Folder |
+| --- | --- |
+| Deck Totals | `addons/deck_totals` |
+| Filtered Deck Rebuild | `addons/filtered_deck_tools` |
+| Deck Progress | `addons/deck_progress` |
+| Review Calendar | `addons/review_calendar` |
+| Flag Labels | `addons/flag_labels` |
+
+### Install from an `.ankiaddon` file
+
+On [Releases](https://github.com/hudsontrice/simply-anki-addons/releases), download the file for the add-on you want, then in Anki use **Tools → Add-ons → Install from file…** and restart.
+
+To build those archives yourself (macOS/Linux, or Git Bash on Windows):
+
+```bash
+./scripts/package.sh review_calendar
+```
+
+Install the file from `dist/` the same way. Pushing a `v*` tag publishes all five archives to a GitHub Release.
 
 | Add-on | Release file |
 | --- | --- |
@@ -43,30 +72,6 @@ Requires [Anki Desktop](https://apps.ankiweb.net/) 26.05 or newer. Quit Anki bef
 | Deck Progress | `deck-progress-simply-anki.ankiaddon` |
 | Review Calendar | `review-calendar-simply-anki.ankiaddon` |
 | Flag Labels | `flag-labels-simply-anki.ankiaddon` |
-
-### From this repository (Windows, macOS, Linux)
-
-Use this when you cloned or downloaded the source and want to try it without packaging.
-
-1. Quit Anki.
-2. Copy each add-on folder you want from `addons/` into Anki’s `addons21` directory:
-
-   - Windows: `%APPDATA%\Anki2\addons21`
-   - macOS: `~/Library/Application Support/Anki2/addons21`
-   - Linux: `~/.local/share/Anki2/addons21`
-
-   Example: copy `addons/review_calendar` to `%APPDATA%\Anki2\addons21\review_calendar`.
-3. Start Anki.
-
-Do not copy `__pycache__`, `.pyc`, or `meta.json`. If the same add-on is already installed from AnkiWeb, it may live in a numeric folder — replace that copy instead of adding a second one.
-
-To build the `.ankiaddon` archives yourself (macOS/Linux, or Git Bash on Windows):
-
-```bash
-./scripts/package.sh review_calendar
-```
-
-Then install the file from `dist/` with **Tools → Add-ons → Install from file…**.
 
 ### Uninstall
 
