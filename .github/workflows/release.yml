@@ -1,0 +1,39 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+      - name: Build add-on archives
+        run: |
+          ./scripts/package.sh deck_totals
+          ./scripts/package.sh filtered_deck_tools
+          ./scripts/package.sh deck_progress
+          ./scripts/package.sh review_calendar
+          ./scripts/package.sh flag_labels
+      - name: Publish GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" dist/*.ankiaddon \
+            --title "${GITHUB_REF_NAME#v}" \
+            --notes "$(cat <<EOF
+Download the \`.ankiaddon\` file for each add-on you want, then in Anki use **Tools → Add-ons → Install from file…** and restart.
+
+Requires Anki Desktop 26.05+.
+
+See the README for folder-copy install on Windows, macOS, and Linux.
+EOF
+)"
