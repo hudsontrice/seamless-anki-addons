@@ -28,7 +28,29 @@ Anki Desktop 26.05+. Tested on macOS.
 
 ## Install
 
-Requires [Anki Desktop](https://apps.ankiweb.net/) 26.05 or newer. Quit Anki before copying folders; restart after any install.
+Requires [Anki Desktop](https://apps.ankiweb.net/) 26.05 or newer.
+
+### Install from file
+
+1. Download the `.ankiaddon` for the add-on you want from [`packages/`](https://github.com/hudsontrice/simply-anki-addons/tree/main/packages).
+2. In Anki: **Tools → Add-ons → Install from file…**
+3. Choose the downloaded file and restart Anki.
+
+| Add-on | File |
+| --- | --- |
+| Deck Totals | [deck-totals-simply-anki.ankiaddon](https://github.com/hudsontrice/simply-anki-addons/raw/main/packages/deck-totals-simply-anki.ankiaddon) |
+| Filtered Deck Rebuild | [filtered-deck-rebuild-simply-anki.ankiaddon](https://github.com/hudsontrice/simply-anki-addons/raw/main/packages/filtered-deck-rebuild-simply-anki.ankiaddon) |
+| Deck Progress | [deck-progress-simply-anki.ankiaddon](https://github.com/hudsontrice/simply-anki-addons/raw/main/packages/deck-progress-simply-anki.ankiaddon) |
+| Review Calendar | [review-calendar-simply-anki.ankiaddon](https://github.com/hudsontrice/simply-anki-addons/raw/main/packages/review-calendar-simply-anki.ankiaddon) |
+| Flag Labels | [flag-labels-simply-anki.ankiaddon](https://github.com/hudsontrice/simply-anki-addons/raw/main/packages/flag-labels-simply-anki.ankiaddon) |
+
+To rebuild an archive from source:
+
+```bash
+./scripts/package.sh review_calendar
+```
+
+That writes `dist/`. Copy the new file into `packages/` if you are publishing it.
 
 ### Copy folders from this repository
 
@@ -44,34 +66,6 @@ Requires [Anki Desktop](https://apps.ankiweb.net/) 26.05 or newer. Quit Anki bef
 4. Start Anki.
 
 Do not copy `__pycache__`, `.pyc`, or `meta.json`. If the same add-on is already installed from AnkiWeb, it may live in a numeric folder — replace that copy instead of adding a second one.
-
-| Add-on | Folder |
-| --- | --- |
-| Deck Totals | `addons/deck_totals` |
-| Filtered Deck Rebuild | `addons/filtered_deck_tools` |
-| Deck Progress | `addons/deck_progress` |
-| Review Calendar | `addons/review_calendar` |
-| Flag Labels | `addons/flag_labels` |
-
-### Install from an `.ankiaddon` file
-
-On [Releases](https://github.com/hudsontrice/simply-anki-addons/releases), download the file for the add-on you want, then in Anki use **Tools → Add-ons → Install from file…** and restart.
-
-To build those archives yourself (macOS/Linux, or Git Bash on Windows):
-
-```bash
-./scripts/package.sh review_calendar
-```
-
-Install the file from `dist/` the same way. Pushing a `v*` tag publishes all five archives to a GitHub Release.
-
-| Add-on | Release file |
-| --- | --- |
-| Deck Totals | `deck-totals-simply-anki.ankiaddon` |
-| Filtered Deck Rebuild | `filtered-deck-rebuild-simply-anki.ankiaddon` |
-| Deck Progress | `deck-progress-simply-anki.ankiaddon` |
-| Review Calendar | `review-calendar-simply-anki.ankiaddon` |
-| Flag Labels | `flag-labels-simply-anki.ankiaddon` |
 
 ### Uninstall
 
